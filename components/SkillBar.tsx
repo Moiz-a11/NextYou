@@ -11,10 +11,10 @@ interface SkillBarProps {
 }
 
 const colorMap = {
-  violet: "from-violet-600 to-violet-400",
-  blue: "from-blue-600 to-blue-400",
+  violet: "from-blue-600 to-blue-400",
+  blue: "from-blue-500 to-blue-400",
   emerald: "from-emerald-600 to-emerald-400",
-  amber: "from-amber-600 to-amber-400",
+  amber: "from-amber-500 to-amber-400",
 };
 
 export default function SkillBar({
@@ -23,27 +23,27 @@ export default function SkillBar({
   target,
   delay = 0,
   showTarget = false,
-  color = "violet",
+  color = "blue",
 }: SkillBarProps) {
   return (
     <div className="space-y-1.5">
       <div className="flex items-center justify-between">
-        <span className="text-sm text-white/70 font-medium">{skill}</span>
+        <span className="text-sm text-gray-600 font-medium">{skill}</span>
         <div className="flex items-center gap-2">
-          <span className="text-sm font-semibold text-white">{current}%</span>
+          <span className="text-sm font-semibold text-gray-900">{current}%</span>
           {showTarget && target && (
             <>
-              <span className="text-white/30 text-xs">→</span>
-              <span className="text-xs text-violet-400 font-medium">{target}%</span>
+              <span className="text-gray-300 text-xs">→</span>
+              <span className="text-xs text-blue-600 font-medium">{target}%</span>
             </>
           )}
         </div>
       </div>
-      <div className="h-1.5 bg-white/5 rounded-full overflow-hidden relative">
+      <div className="h-1.5 bg-gray-100 rounded-full overflow-hidden relative">
         {/* Target bar (ghost) */}
         {showTarget && target && (
           <div
-            className="absolute inset-y-0 left-0 rounded-full bg-violet-500/20"
+            className="absolute inset-y-0 left-0 rounded-full bg-blue-100"
             style={{ width: `${target}%` }}
           />
         )}

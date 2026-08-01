@@ -11,9 +11,9 @@ export default function GlassCard({ children, className = "", hover = false, gra
   return (
     <div
       className={`
-        relative rounded-2xl glass gradient-border
-        ${hover ? "hover:bg-white/6 transition-all duration-300 cursor-pointer hover:glow-violet-sm" : ""}
-        ${gradient ? "bg-gradient-to-br from-violet-900/10 to-transparent" : ""}
+        relative rounded-2xl bg-white border border-gray-200 shadow-sm
+        ${hover ? "hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 cursor-pointer" : ""}
+        ${gradient ? "bg-gradient-to-br from-blue-50/50 to-transparent" : ""}
         ${className}
       `}
     >

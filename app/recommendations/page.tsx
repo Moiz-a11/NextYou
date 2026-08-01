@@ -15,9 +15,9 @@ const categoryIcons: Record<string, React.ReactNode> = {
 };
 
 const impactColors: Record<string, string> = {
-  Critical: "bg-red-500/15 text-red-400 border-red-500/20",
-  High: "bg-amber-500/15 text-amber-400 border-amber-500/20",
-  Medium: "bg-blue-500/15 text-blue-400 border-blue-500/20",
+  Critical: "bg-red-50 text-red-500 border-red-100",
+  High: "bg-amber-50 text-amber-600 border-amber-100",
+  Medium: "bg-blue-50 text-blue-600 border-blue-100",
 };
 
 const typeEmojis: Record<string, string> = {
@@ -38,30 +38,20 @@ export default function RecommendationsPage() {
       : recommendations.filter((r) => r.category === activeCategory);
 
   return (
-    <div className="min-h-screen bg-background">
-      {/* Ambient */}
-      <div className="fixed inset-0 pointer-events-none">
-        <div className="absolute top-0 left-1/3 w-[600px] h-[600px] bg-violet-600/6 rounded-full blur-[130px]" />
-        <div className="absolute bottom-0 right-1/3 w-[400px] h-[400px] bg-blue-600/4 rounded-full blur-[100px]" />
-      </div>
-
+    <div className="min-h-screen bg-[#FAFBFC]">
       <Navbar />
 
-      <main className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 pt-28 pb-16">
+      <main className="max-w-7xl mx-auto px-4 sm:px-6 pt-28 pb-16">
         {/* Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="mb-8"
-        >
-          <p className="text-violet-400 text-xs font-semibold tracking-widest uppercase mb-2">AI Curator</p>
-          <h1 className="text-4xl font-black text-white mb-2">Your Personalized Path</h1>
-          <p className="text-white/40">Every resource selected by AI to close your exact growth gaps</p>
+        <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} className="mb-8">
+          <p className="text-blue-600 text-xs font-semibold tracking-widest uppercase mb-2">AI Curator</p>
+          <h1 className="text-4xl font-black text-gray-900 mb-2">Your Personalized Path</h1>
+          <p className="text-gray-400">Every resource selected by AI to close your exact growth gaps</p>
         </motion.div>
 
         {/* Category filter */}
         <motion.div
-          initial={{ opacity: 0, y: 10 }}
+          initial={{ opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.1 }}
           className="flex items-center gap-2 flex-wrap mb-8"
@@ -70,10 +60,10 @@ export default function RecommendationsPage() {
             <button
               key={cat}
               onClick={() => setActiveCategory(cat)}
-              className={`flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm font-medium transition-all ${
+              className={`flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm font-medium transition-all border ${
                 activeCategory === cat
-                  ? "bg-violet-600 text-white"
-                  : "glass border border-white/8 text-white/50 hover:text-white/80 hover:bg-white/5"
+                  ? "bg-blue-600 text-white border-blue-600 shadow-sm"
+                  : "bg-white text-gray-500 border-gray-200 hover:text-blue-600 hover:border-blue-200 shadow-sm"
               }`}
             >
               {categoryIcons[cat]}
@@ -88,33 +78,33 @@ export default function RecommendationsPage() {
         </motion.div>
 
         {/* Cards */}
-        <div className="grid md:grid-cols-2 xl:grid-cols-2 gap-5">
+        <div className="grid md:grid-cols-2 gap-5">
           <AnimatePresence mode="popLayout">
             {filtered.map((rec, i) => (
               <motion.div
                 key={rec.id}
                 layout
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, scale: 0.95 }}
+                exit={{ opacity: 0, scale: 0.97 }}
                 transition={{ delay: i * 0.06 }}
-                className="glass gradient-border rounded-2xl p-6 hover:bg-white/5 transition-all group"
+                className="bg-white border border-gray-200 rounded-2xl p-6 hover:shadow-md transition-all group shadow-sm"
               >
                 {/* Top row */}
                 <div className="flex items-start justify-between mb-4">
                   <div className="flex items-center gap-3">
-                    <div className="w-12 h-12 rounded-2xl bg-violet-500/10 border border-violet-500/20 flex items-center justify-center text-xl flex-shrink-0">
+                    <div className="w-12 h-12 rounded-2xl bg-blue-50 border border-blue-100 flex items-center justify-center text-xl flex-shrink-0">
                       {typeEmojis[rec.type] || "📌"}
                     </div>
                     <div>
                       <div className="flex items-center gap-2 mb-0.5">
-                        <span className="text-xs text-white/35">{rec.type}</span>
+                        <span className="text-xs text-gray-400">{rec.type}</span>
                         {rec.verified && (
-                          <span className="text-xs text-emerald-400">✓ Verified</span>
+                          <span className="text-xs text-emerald-600">✓ Verified</span>
                         )}
                       </div>
-                      <h3 className="text-sm font-bold text-white leading-tight">{rec.title}</h3>
-                      <p className="text-xs text-white/40 mt-0.5">{rec.author}</p>
+                      <h3 className="text-sm font-bold text-gray-900 leading-tight">{rec.title}</h3>
+                      <p className="text-xs text-gray-400 mt-0.5">{rec.author}</p>
                     </div>
                   </div>
                   <span className={`flex-shrink-0 text-xs px-2.5 py-1 rounded-full border font-medium ${impactColors[rec.impact]}`}>
@@ -123,43 +113,38 @@ export default function RecommendationsPage() {
                 </div>
 
                 {/* Why recommended */}
-                <div className="mb-4 p-3 rounded-xl bg-violet-500/5 border border-violet-500/15">
-                  <p className="text-xs text-white/35 mb-1 uppercase tracking-wider">Why recommended</p>
-                  <p className="text-xs text-white/65 leading-relaxed">{rec.why}</p>
+                <div className="mb-4 p-3 rounded-xl bg-blue-50 border border-blue-100">
+                  <p className="text-xs text-blue-400 mb-1 uppercase tracking-wider">Why recommended</p>
+                  <p className="text-xs text-gray-600 leading-relaxed">{rec.why}</p>
                 </div>
 
                 {/* Details grid */}
                 <div className="grid grid-cols-2 gap-2 mb-4">
-                  <div className="p-2.5 rounded-xl bg-white/3 border border-white/6">
-                    <p className="text-xs text-white/30 mb-0.5">Goal Connected</p>
-                    <p className="text-xs font-medium text-white/80">{rec.goalConnected}</p>
-                  </div>
-                  <div className="p-2.5 rounded-xl bg-white/3 border border-white/6">
-                    <p className="text-xs text-white/30 mb-0.5">Gap Solved</p>
-                    <p className="text-xs font-medium text-white/80">{rec.gapSolved}</p>
-                  </div>
-                  <div className="p-2.5 rounded-xl bg-white/3 border border-white/6">
-                    <p className="text-xs text-white/30 mb-0.5">Expected Impact</p>
-                    <p className="text-xs font-medium text-emerald-400">{rec.expectedProgress}</p>
-                  </div>
-                  <div className="p-2.5 rounded-xl bg-white/3 border border-white/6">
-                    <p className="text-xs text-white/30 mb-0.5">Duration</p>
-                    <p className="text-xs font-medium text-white/80">{rec.duration}</p>
-                  </div>
+                  {[
+                    { label: "Goal Connected", value: rec.goalConnected },
+                    { label: "Gap Solved", value: rec.gapSolved },
+                    { label: "Expected Impact", value: rec.expectedProgress, highlight: true },
+                    { label: "Duration", value: rec.duration },
+                  ].map((d) => (
+                    <div key={d.label} className="p-2.5 rounded-xl bg-gray-50 border border-gray-100">
+                      <p className="text-xs text-gray-400 mb-0.5">{d.label}</p>
+                      <p className={`text-xs font-medium ${d.highlight ? "text-emerald-600" : "text-gray-700"}`}>{d.value}</p>
+                    </div>
+                  ))}
                 </div>
 
                 {/* Tags */}
                 <div className="flex flex-wrap gap-1.5 mb-4">
                   {rec.tags.map((tag) => (
-                    <span key={tag} className="text-xs px-2 py-0.5 rounded-full bg-white/5 border border-white/8 text-white/40">
+                    <span key={tag} className="text-xs px-2 py-0.5 rounded-full bg-gray-100 border border-gray-200 text-gray-500">
                       {tag}
                     </span>
                   ))}
                 </div>
 
                 {/* Bottom row */}
-                <div className="flex items-center justify-between pt-3 border-t border-white/6">
-                  <div className="flex items-center gap-3 text-xs text-white/30">
+                <div className="flex items-center justify-between pt-3 border-t border-gray-100">
+                  <div className="flex items-center gap-3 text-xs text-gray-400">
                     <div className="flex items-center gap-1">
                       <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
                       <span>{rec.rating}</span>
@@ -171,7 +156,7 @@ export default function RecommendationsPage() {
                   </div>
                   <a
                     href={rec.url}
-                    className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-violet-600/20 border border-violet-500/30 text-violet-300 text-xs font-semibold hover:bg-violet-600/30 transition-all group-hover:border-violet-500/50"
+                    className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold transition-all shadow-sm"
                   >
                     Start
                     <ArrowRight className="w-3.5 h-3.5" />
@@ -183,7 +168,7 @@ export default function RecommendationsPage() {
         </div>
 
         {filtered.length === 0 && (
-          <div className="text-center py-20 text-white/25">
+          <div className="text-center py-20 text-gray-400">
             <p className="text-4xl mb-4">🔍</p>
             <p>No resources in this category yet.</p>
           </div>

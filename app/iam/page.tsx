@@ -9,101 +9,78 @@ export default function IAmPage() {
   const { futureSelf } = userProfile;
 
   return (
-    <div className="min-h-screen bg-background">
-      {/* Ambient */}
-      <div className="fixed inset-0 pointer-events-none">
-        <div className="absolute top-0 right-1/4 w-[500px] h-[500px] bg-emerald-600/5 rounded-full blur-[120px]" />
-        <div className="absolute bottom-1/4 left-1/3 w-[400px] h-[400px] bg-blue-600/5 rounded-full blur-[100px]" />
-      </div>
-
+    <div className="min-h-screen bg-[#FAFBFC]">
       <Navbar />
 
-      <main className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 pt-28 pb-16">
+      <main className="max-w-6xl mx-auto px-4 sm:px-6 pt-28 pb-16">
         {/* Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="mb-10"
-        >
-          <p className="text-emerald-400 text-xs font-semibold tracking-widest uppercase mb-2">Future Self</p>
-          <h1 className="text-5xl font-black text-white mb-2">I AM</h1>
-          <p className="text-white/40">The person you are becoming</p>
+        <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} className="mb-10">
+          <p className="text-emerald-600 text-xs font-semibold tracking-widest uppercase mb-2">Future Self</p>
+          <h1 className="text-5xl font-black text-gray-900 mb-2">I AM</h1>
+          <p className="text-gray-400">The person you are becoming</p>
         </motion.div>
 
         <div className="grid lg:grid-cols-2 gap-6">
           {/* Identity Card — hero */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
+            initial={{ opacity: 0, scale: 0.97 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ delay: 0.1 }}
-            className="lg:row-span-2 relative rounded-3xl overflow-hidden"
+            className="lg:row-span-2 bg-emerald-600 rounded-3xl p-8 shadow-lg flex flex-col"
           >
-            {/* Gradient background */}
-            <div className="absolute inset-0 bg-gradient-to-br from-emerald-900/30 via-teal-900/20 to-blue-900/20" />
-            <div className="absolute inset-0 glass" />
-            {/* Decorative orb */}
-            <div className="absolute top-0 right-0 w-64 h-64 bg-emerald-500/10 rounded-full blur-[60px]" />
-            <div className="absolute bottom-0 left-0 w-48 h-48 bg-blue-500/10 rounded-full blur-[60px]" />
+            {/* Badge */}
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/20 text-white text-xs font-medium w-fit mb-8">
+              <Star className="w-3 h-3 fill-white text-white" />
+              Future Identity
+            </div>
 
-            <div className="relative p-8 h-full flex flex-col">
-              {/* Badge */}
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-emerald-300 text-xs font-medium w-fit mb-8">
-                <Star className="w-3 h-3 fill-emerald-400 text-emerald-400" />
-                Future Identity
+            <div className="flex-1 flex flex-col justify-center">
+              <h2 className="text-5xl font-black text-white mb-2">{futureSelf.identity}</h2>
+              <div className="flex items-center gap-2 mb-8">
+                <div className="w-8 h-0.5 bg-white/40 rounded-full" />
+                <span className="text-emerald-100 text-sm font-medium">In {futureSelf.timeline}</span>
               </div>
 
-              {/* Identity */}
-              <div className="flex-1 flex flex-col justify-center">
-                <h2 className="text-6xl font-black mb-2">
-                  <span className="gradient-text">{futureSelf.identity}</span>
-                </h2>
-                <div className="flex items-center gap-2 mb-8">
-                  <div className="w-8 h-0.5 bg-emerald-500/50 rounded-full" />
-                  <span className="text-emerald-400 text-sm font-medium">In {futureSelf.timeline}</span>
-                </div>
-
-                {/* Goals */}
-                <div className="space-y-3">
-                  {futureSelf.goals.map((goal, i) => (
-                    <motion.div
-                      key={goal}
-                      initial={{ opacity: 0, x: -20 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      transition={{ delay: 0.3 + i * 0.08 }}
-                      className="flex items-center gap-3"
-                    >
-                      <div className="w-2 h-2 rounded-full bg-emerald-400 flex-shrink-0" />
-                      <span className="text-white/80 text-sm font-medium">{goal}</span>
-                    </motion.div>
-                  ))}
-                </div>
+              <div className="space-y-3">
+                {futureSelf.goals.map((goal, i) => (
+                  <motion.div
+                    key={goal}
+                    initial={{ opacity: 0, x: -16 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ delay: 0.3 + i * 0.08 }}
+                    className="flex items-center gap-3"
+                  >
+                    <div className="w-2 h-2 rounded-full bg-white flex-shrink-0" />
+                    <span className="text-white/90 text-sm font-medium">{goal}</span>
+                  </motion.div>
+                ))}
               </div>
+            </div>
 
-              {/* Values */}
-              <div className="mt-8 pt-6 border-t border-white/8">
-                <p className="text-xs text-white/30 mb-3 uppercase tracking-wider">Core Values</p>
-                <div className="flex flex-wrap gap-2">
-                  {futureSelf.values.map((v) => (
-                    <span key={v} className="text-xs px-2.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-300">
-                      {v}
-                    </span>
-                  ))}
-                </div>
+            {/* Values */}
+            <div className="mt-8 pt-6 border-t border-white/20">
+              <p className="text-xs text-white/60 mb-3 uppercase tracking-wider">Core Values</p>
+              <div className="flex flex-wrap gap-2">
+                {futureSelf.values.map((v) => (
+                  <span key={v} className="text-xs px-2.5 py-1 rounded-full bg-white/15 text-white border border-white/20">
+                    {v}
+                  </span>
+                ))}
               </div>
             </div>
           </motion.div>
 
           {/* Target Skills */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2 }}
-            className="glass gradient-border rounded-2xl p-6"
+            className="bg-white border border-gray-200 rounded-2xl p-6 shadow-sm"
           >
             <div className="flex items-center gap-2 mb-5">
-              <Zap className="w-4 h-4 text-emerald-400" />
-              <h3 className="text-base font-semibold text-white">Target Skills</h3>
-              <span className="ml-auto text-xs text-white/30">Where you need to be</span>
+              <Zap className="w-4 h-4 text-emerald-600" />
+              <h3 className="text-base font-semibold text-gray-900">Target Skills</h3>
+              <span className="ml-auto text-xs text-gray-400">Where you need to be</span>
             </div>
             <div className="space-y-4">
               {Object.entries(futureSelf.desiredSkills).map(([key, val], i) => (
@@ -120,36 +97,36 @@ export default function IAmPage() {
 
           {/* Aspirations */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.3 }}
-            className="glass gradient-border rounded-2xl p-6"
+            className="bg-white border border-gray-200 rounded-2xl p-6 shadow-sm"
           >
             <div className="flex items-center gap-2 mb-5">
-              <Heart className="w-4 h-4 text-pink-400" />
-              <h3 className="text-base font-semibold text-white">Aspirations</h3>
+              <Heart className="w-4 h-4 text-pink-500" />
+              <h3 className="text-base font-semibold text-gray-900">Aspirations</h3>
             </div>
             <div className="space-y-3">
               {futureSelf.aspirations.map((a, i) => (
                 <motion.div
                   key={a}
-                  initial={{ opacity: 0, x: -10 }}
+                  initial={{ opacity: 0, x: -8 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: 0.35 + i * 0.08 }}
-                  className="flex items-center gap-3 p-3 rounded-xl bg-white/3 border border-white/6"
+                  className="flex items-center gap-3 p-3 rounded-xl bg-gray-50 border border-gray-100"
                 >
-                  <div className="w-7 h-7 rounded-lg bg-pink-500/15 flex items-center justify-center flex-shrink-0">
-                    <Target className="w-3.5 h-3.5 text-pink-400" />
+                  <div className="w-7 h-7 rounded-lg bg-pink-50 flex items-center justify-center flex-shrink-0">
+                    <Target className="w-3.5 h-3.5 text-pink-500" />
                   </div>
-                  <span className="text-sm text-white/75">{a}</span>
+                  <span className="text-sm text-gray-700">{a}</span>
                 </motion.div>
               ))}
             </div>
 
-            <div className="mt-5 pt-4 border-t border-white/6">
+            <div className="mt-5 pt-4 border-t border-gray-100">
               <a
                 href="/analysis"
-                className="flex items-center justify-center gap-2 py-3 rounded-xl bg-emerald-600/20 border border-emerald-500/30 text-emerald-300 text-sm font-medium hover:bg-emerald-600/30 transition-all"
+                className="flex items-center justify-center gap-2 py-3 rounded-xl bg-emerald-50 border border-emerald-100 text-emerald-700 text-sm font-medium hover:bg-emerald-100 transition-all"
               >
                 See your growth gap
                 <ArrowRight className="w-4 h-4" />
