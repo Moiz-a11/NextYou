@@ -1,0 +1,93 @@
+{
+  "gaps": [
+    {
+      "skill": "Machine Learning",
+      "current": 20,
+      "target": 90,
+      "gap": 70,
+      "priority": "Critical",
+      "estimatedTime": "8 months",
+      "milestones": [
+        { "label": "ML Foundations", "targetLevel": 45, "timeWeeks": 8 },
+        { "label": "Applied ML", "targetLevel": 65, "timeWeeks": 16 },
+        { "label": "Advanced ML", "targetLevel": 80, "timeWeeks": 24 },
+        { "label": "ML Engineering", "targetLevel": 90, "timeWeeks": 32 }
+      ]
+    },
+    {
+      "skill": "System Design",
+      "current": 30,
+      "target": 85,
+      "gap": 55,
+      "priority": "High",
+      "estimatedTime": "6 months",
+      "milestones": [
+        { "label": "Basics", "targetLevel": 50, "timeWeeks": 6 },
+        { "label": "Distributed Systems", "targetLevel": 70, "timeWeeks": 14 },
+        { "label": "Advanced Design", "targetLevel": 85, "timeWeeks": 24 }
+      ]
+    },
+    {
+      "skill": "Communication",
+      "current": 40,
+      "target": 80,
+      "gap": 40,
+      "priority": "High",
+      "estimatedTime": "4 months",
+      "milestones": [
+        { "label": "Technical Writing", "targetLevel": 55, "timeWeeks": 4 },
+        { "label": "Presentations", "targetLevel": 65, "timeWeeks": 10 },
+        { "label": "Leadership Comms", "targetLevel": 80, "timeWeeks": 18 }
+      ]
+    },
+    {
+      "skill": "Leadership",
+      "current": 25,
+      "target": 70,
+      "gap": 45,
+      "priority": "Medium",
+      "estimatedTime": "5 months",
+      "milestones": [
+        { "label": "Team Basics", "targetLevel": 40, "timeWeeks": 6 },
+        { "label": "Project Lead", "targetLevel": 55, "timeWeeks": 14 },
+        { "label": "Engineering Lead", "targetLevel": 70, "timeWeeks": 22 }
+      ]
+    }
+  ],
+  "timeline": {
+    "past30Days": {
+      "python": 60,
+      "machineLearning": 12,
+      "communication": 35,
+      "problemSolving": 70,
+      "systemDesign": 22
+    },
+    "today": {
+      "python": 70,
+      "machineLearning": 20,
+      "communication": 40,
+      "problemSolving": 75,
+      "systemDesign": 30
+    },
+    "future": {
+      "python": 95,
+      "machineLearning": 90,
+      "communication": 80,
+      "problemSolving": 90,
+      "systemDesign": 85
+    }
+  },
+  "weeklyFocus": [
+    { "week": 1, "focus": "ML Foundations", "tasks": ["Complete Andrew Ng Course Week 1", "Build Linear Regression from scratch", "Read ML paper"] },
+    { "week": 2, "focus": "ML Foundations", "tasks": ["Neural Networks basics", "Implement backpropagation", "Kaggle beginner competition"] },
+    { "week": 3, "focus": "Python Mastery", "tasks": ["NumPy deep dive", "Pandas advanced", "Matplotlib & Seaborn"] },
+    { "week": 4, "focus": "System Design", "tasks": ["Read System Design Primer", "Design a URL shortener", "Study distributed systems"] }
+  ],
+  "todayFocus": {
+    "skill": "Machine Learning",
+    "task": "Complete ML Fundamentals - Linear Algebra Review",
+    "estimatedTime": "2 hours",
+    "resource": "3Blue1Brown: Essence of Linear Algebra",
+    "why": "Linear algebra is the mathematical foundation of all ML algorithms you need to master"
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "id": "user_001",
+  "name": "Alex Chen",
+  "avatar": null,
+  "joinDate": "2026-01-15",
+  "currentSelf": {
+    "skills": {
+      "python": 70,
+      "machineLearning": 20,
+      "communication": 40,
+      "problemSolving": 75,
+      "dataAnalysis": 55,
+      "leadership": 25,
+      "systemDesign": 30,
+      "webDevelopment": 60
+    },
+    "interests": ["AI", "Technology", "Entrepreneurship", "Open Source", "Research"],
+    "strengths": ["Problem Solving", "Fast Learning", "Analytical Thinking", "Curiosity"],
+    "challenges": ["Consistency", "Communication", "Leadership Experience", "Networking"],
+    "habits": {
+      "dailyCoding": true,
+      "reading": false,
+      "exercise": true,
+      "meditation": false,
+      "networking": false
+    },
+    "identity": "Computer Science Student",
+    "bio": "I'm a CS student passionate about AI and building things. I love exploring new technologies and working on side projects. Currently focused on understanding machine learning fundamentals."
+  },
+  "futureSelf": {
+    "identity": "AI Engineer",
+    "timeline": "2 years",
+    "goals": [
+      "Build AI Products",
+      "Become Technical Leader",
+      "Contribute to Open Source AI",
+      "Start an AI-first Startup"
+    ],
+    "desiredSkills": {
+      "machineLearning": 90,
+      "systemDesign": 85,
+      "leadership": 70,
+      "communication": 80,
+      "python": 95,
+      "dataAnalysis": 85
+    },
+    "aspirations": [
+      "Work at a leading AI lab",
+      "Build a product used by millions",
+      "Mentor other engineers"
+    ],
+    "values": ["Impact", "Innovation", "Collaboration", "Continuous Learning"]
+  },
+  "growthMetrics": {
+    "overallProgress": 34,
+    "streakDays": 12,
+    "tasksCompleted": 8,
+    "hoursLearned": 47
+  }
+}
